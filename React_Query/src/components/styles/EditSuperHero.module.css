@@ -1,0 +1,7 @@
+.editForm {
+  margin-top: 50px;
+}
+.editInputField {
+  display: flex;
+  gap: 5px;
+}

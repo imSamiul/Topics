@@ -1,0 +1,8 @@
+.postContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.post {
+  background-color: chocolate;
+}

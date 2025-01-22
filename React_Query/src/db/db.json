@@ -1,0 +1,80 @@
+{
+  "superheroes": [
+    {
+      "id": "1",
+      "name": "Batman ",
+      "alterEgo": "Bruce Wayne"
+    },
+    {
+      "id": "2",
+      "name": "Superman",
+      "alterEgo": "Clark Kent"
+    },
+    {
+      "id": "3",
+      "name": "Wonder Woman four",
+      "alterEgo": "Princess Diana"
+    },
+    {
+      "id": "4",
+      "name": "Captain America",
+      "alterEgo": "Steve Rogers"
+    },
+    {
+      "id": "5",
+      "name": "Psycho",
+      "alterEgo": "Samiul Karim"
+    },
+    {
+      "id": "6",
+      "name": "Borshon",
+      "alterEgo": "Borshon Vai Vai"
+    },
+    {
+      "id": "8",
+      "name": "Water Hashira",
+      "alterEgo": "Tomiako"
+    },
+    {
+      "id": "7",
+      "name": "Stone Hashira",
+      "alterEgo": "Hamja"
+    }
+  ],
+  "villains": [
+    {
+      "id": "1",
+      "name": "Joker",
+      "alterEgo": "Unknown"
+    },
+    {
+      "id": "2",
+      "name": "Lex Luthor",
+      "alterEgo": "Unknown"
+    },
+    {
+      "id": "3",
+      "name": "Cheetah",
+      "alterEgo": "Unknown"
+    },
+    {
+      "id": "4",
+      "name": "Red Skull",
+      "alterEgo": "Unknown"
+    }
+  ],
+  "department": [
+    {
+      "id": "1",
+      "name": "CSE",
+      "semesterId": "L2T1"
+    }
+  ],
+  "courses": [
+    {
+      "id": "L2T1",
+      "semesterId": "L2T1",
+      "courses": ["Data Structure", "Algorithm", "Discrete Mathematics"]
+    }
+  ]
+}

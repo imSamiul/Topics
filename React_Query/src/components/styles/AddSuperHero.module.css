@@ -1,0 +1,20 @@
+.addSuperHero {
+  display: flex;
+
+  gap: 5px;
+  width: 50%;
+}
+.input {
+  padding: 5px;
+  font-size: 1.1rem;
+}
+.addSuperHero > button {
+  background-color: purple;
+  color: white;
+  border: none;
+  border-radius: 2px;
+  padding: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+}

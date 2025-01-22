@@ -1,0 +1,52 @@
+.container {
+  width: 100%;
+  height: 60vh;
+  background-color: #f9edcc;
+  border: 3px solid black;
+  display: grid;
+  /* grid-template-columns: repeat(auto-fit, minmax(90px, 12fr));
+  grid-template-rows: repeat(1, 1fr); */
+  grid-template: repeat(8, 1fr) / repeat(10, 1fr);
+  grid-auto-rows: 1fr;
+  grid-gap: 5px;
+  /* align-content: center;
+  justify-content: center; */
+  /* justify-items: center; */
+}
+.item {
+  min-height: 50px;
+  width: 100%;
+  text-align: center;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-size: 3em;
+}
+.item-1 {
+  background-color: #49392c;
+}
+.item-2 {
+  background-color: #827770;
+}
+.item-3 {
+  background-color: #a48c66;
+}
+.item-4 {
+  background-color: #c6a15b;
+}
+.item-5 {
+  background-color: #78ac93;
+}
+.item-6 {
+  background-color: #2ab7ca;
+}
+.item-7 {
+  background-color: #5f9caa;
+}
+.item-8 {
+  background-color: #94818a;
+}
+.item-9 {
+  background-color: #c9666a;
+}
+.item-10 {
+  background-color: #fe4a49;
+}
