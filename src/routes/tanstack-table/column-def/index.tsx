@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import CodeViewer from "../../../components/ui/CodeViewer";
+import { createFileRoute } from '@tanstack/react-router';
+import CodeViewer from '../../../components/ui/CodeViewer';
 
-export const Route = createFileRoute("/tanstack-table/column-def/")({
+export const Route = createFileRoute('/tanstack-table/column-def/')({
   component: RouteComponent,
 });
 const code = `import { createColumnHelper } from "@tanstack/react-table";
@@ -219,11 +219,37 @@ export const GROUPED_COLUMNS = [
 //   },
 // ];
 `;
+const code2 = `import { HTMLProps, useEffect, useRef } from "react";
+
+function IndeterminateCheckbox({
+  indeterminate,
+  className = "",
+  ...rest
+}: { indeterminate?: boolean } & HTMLProps<HTMLInputElement>) {
+  const ref = useRef<HTMLInputElement>(null!);
+
+  useEffect(() => {
+    if (typeof indeterminate === "boolean") {
+      ref.current.indeterminate = !rest.checked && indeterminate;
+    }
+  }, [ref, indeterminate, rest.checked]);
+
+  return (
+    <input
+      type="checkbox"
+      ref={ref}
+      className={className + " cursor-pointer"}
+      {...rest}
+    />
+  );
+}
+export default IndeterminateCheckbox;`;
 
 function RouteComponent() {
   return (
     <div>
       <h1 className="my-4 text-xl font-bold">Code</h1>
+      <CodeViewer codeBlock={code2} language="tsx" />
       <CodeViewer codeBlock={code} language="tsx" />
     </div>
   );
