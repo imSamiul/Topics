@@ -15,6 +15,15 @@ import { Route as TanstackTableImport } from './routes/tanstack-table'
 import { Route as IndexImport } from './routes/index'
 import { Route as TanstackTableIndexImport } from './routes/tanstack-table/index'
 import { Route as TanstackTableBasicTableImport } from './routes/tanstack-table/BasicTable'
+import { Route as TanstackTableSortingTableIndexImport } from './routes/tanstack-table/sorting-table/index'
+import { Route as TanstackTableRowSelectionIndexImport } from './routes/tanstack-table/row-selection/index'
+import { Route as TanstackTablePaginationTableIndexImport } from './routes/tanstack-table/pagination-table/index'
+import { Route as TanstackTableFilteringTableIndexImport } from './routes/tanstack-table/filtering-table/index'
+import { Route as TanstackTableColumnOrderingIndexImport } from './routes/tanstack-table/column-ordering/index'
+import { Route as TanstackTableColumnHidingIndexImport } from './routes/tanstack-table/column-hiding/index'
+import { Route as TanstackTableBasicTableIndexImport } from './routes/tanstack-table/basic-table/index'
+import { Route as TanstackTableBasicTableExplanationImport } from './routes/tanstack-table/basic-table/explanation'
+import { Route as TanstackTableBasicTableCodeImport } from './routes/tanstack-table/basic-table/code'
 
 // Create/Update Routes
 
@@ -41,6 +50,69 @@ const TanstackTableBasicTableRoute = TanstackTableBasicTableImport.update({
   path: '/BasicTable',
   getParentRoute: () => TanstackTableRoute,
 } as any)
+
+const TanstackTableSortingTableIndexRoute =
+  TanstackTableSortingTableIndexImport.update({
+    id: '/sorting-table/',
+    path: '/sorting-table/',
+    getParentRoute: () => TanstackTableRoute,
+  } as any)
+
+const TanstackTableRowSelectionIndexRoute =
+  TanstackTableRowSelectionIndexImport.update({
+    id: '/row-selection/',
+    path: '/row-selection/',
+    getParentRoute: () => TanstackTableRoute,
+  } as any)
+
+const TanstackTablePaginationTableIndexRoute =
+  TanstackTablePaginationTableIndexImport.update({
+    id: '/pagination-table/',
+    path: '/pagination-table/',
+    getParentRoute: () => TanstackTableRoute,
+  } as any)
+
+const TanstackTableFilteringTableIndexRoute =
+  TanstackTableFilteringTableIndexImport.update({
+    id: '/filtering-table/',
+    path: '/filtering-table/',
+    getParentRoute: () => TanstackTableRoute,
+  } as any)
+
+const TanstackTableColumnOrderingIndexRoute =
+  TanstackTableColumnOrderingIndexImport.update({
+    id: '/column-ordering/',
+    path: '/column-ordering/',
+    getParentRoute: () => TanstackTableRoute,
+  } as any)
+
+const TanstackTableColumnHidingIndexRoute =
+  TanstackTableColumnHidingIndexImport.update({
+    id: '/column-hiding/',
+    path: '/column-hiding/',
+    getParentRoute: () => TanstackTableRoute,
+  } as any)
+
+const TanstackTableBasicTableIndexRoute =
+  TanstackTableBasicTableIndexImport.update({
+    id: '/basic-table/',
+    path: '/basic-table/',
+    getParentRoute: () => TanstackTableRoute,
+  } as any)
+
+const TanstackTableBasicTableExplanationRoute =
+  TanstackTableBasicTableExplanationImport.update({
+    id: '/basic-table/explanation',
+    path: '/basic-table/explanation',
+    getParentRoute: () => TanstackTableRoute,
+  } as any)
+
+const TanstackTableBasicTableCodeRoute =
+  TanstackTableBasicTableCodeImport.update({
+    id: '/basic-table/code',
+    path: '/basic-table/code',
+    getParentRoute: () => TanstackTableRoute,
+  } as any)
 
 // Populate the FileRoutesByPath interface
 
@@ -74,6 +146,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TanstackTableIndexImport
       parentRoute: typeof TanstackTableImport
     }
+    '/tanstack-table/basic-table/code': {
+      id: '/tanstack-table/basic-table/code'
+      path: '/basic-table/code'
+      fullPath: '/tanstack-table/basic-table/code'
+      preLoaderRoute: typeof TanstackTableBasicTableCodeImport
+      parentRoute: typeof TanstackTableImport
+    }
+    '/tanstack-table/basic-table/explanation': {
+      id: '/tanstack-table/basic-table/explanation'
+      path: '/basic-table/explanation'
+      fullPath: '/tanstack-table/basic-table/explanation'
+      preLoaderRoute: typeof TanstackTableBasicTableExplanationImport
+      parentRoute: typeof TanstackTableImport
+    }
+    '/tanstack-table/basic-table/': {
+      id: '/tanstack-table/basic-table/'
+      path: '/basic-table'
+      fullPath: '/tanstack-table/basic-table'
+      preLoaderRoute: typeof TanstackTableBasicTableIndexImport
+      parentRoute: typeof TanstackTableImport
+    }
+    '/tanstack-table/column-hiding/': {
+      id: '/tanstack-table/column-hiding/'
+      path: '/column-hiding'
+      fullPath: '/tanstack-table/column-hiding'
+      preLoaderRoute: typeof TanstackTableColumnHidingIndexImport
+      parentRoute: typeof TanstackTableImport
+    }
+    '/tanstack-table/column-ordering/': {
+      id: '/tanstack-table/column-ordering/'
+      path: '/column-ordering'
+      fullPath: '/tanstack-table/column-ordering'
+      preLoaderRoute: typeof TanstackTableColumnOrderingIndexImport
+      parentRoute: typeof TanstackTableImport
+    }
+    '/tanstack-table/filtering-table/': {
+      id: '/tanstack-table/filtering-table/'
+      path: '/filtering-table'
+      fullPath: '/tanstack-table/filtering-table'
+      preLoaderRoute: typeof TanstackTableFilteringTableIndexImport
+      parentRoute: typeof TanstackTableImport
+    }
+    '/tanstack-table/pagination-table/': {
+      id: '/tanstack-table/pagination-table/'
+      path: '/pagination-table'
+      fullPath: '/tanstack-table/pagination-table'
+      preLoaderRoute: typeof TanstackTablePaginationTableIndexImport
+      parentRoute: typeof TanstackTableImport
+    }
+    '/tanstack-table/row-selection/': {
+      id: '/tanstack-table/row-selection/'
+      path: '/row-selection'
+      fullPath: '/tanstack-table/row-selection'
+      preLoaderRoute: typeof TanstackTableRowSelectionIndexImport
+      parentRoute: typeof TanstackTableImport
+    }
+    '/tanstack-table/sorting-table/': {
+      id: '/tanstack-table/sorting-table/'
+      path: '/sorting-table'
+      fullPath: '/tanstack-table/sorting-table'
+      preLoaderRoute: typeof TanstackTableSortingTableIndexImport
+      parentRoute: typeof TanstackTableImport
+    }
   }
 }
 
@@ -82,11 +217,31 @@ declare module '@tanstack/react-router' {
 interface TanstackTableRouteChildren {
   TanstackTableBasicTableRoute: typeof TanstackTableBasicTableRoute
   TanstackTableIndexRoute: typeof TanstackTableIndexRoute
+  TanstackTableBasicTableCodeRoute: typeof TanstackTableBasicTableCodeRoute
+  TanstackTableBasicTableExplanationRoute: typeof TanstackTableBasicTableExplanationRoute
+  TanstackTableBasicTableIndexRoute: typeof TanstackTableBasicTableIndexRoute
+  TanstackTableColumnHidingIndexRoute: typeof TanstackTableColumnHidingIndexRoute
+  TanstackTableColumnOrderingIndexRoute: typeof TanstackTableColumnOrderingIndexRoute
+  TanstackTableFilteringTableIndexRoute: typeof TanstackTableFilteringTableIndexRoute
+  TanstackTablePaginationTableIndexRoute: typeof TanstackTablePaginationTableIndexRoute
+  TanstackTableRowSelectionIndexRoute: typeof TanstackTableRowSelectionIndexRoute
+  TanstackTableSortingTableIndexRoute: typeof TanstackTableSortingTableIndexRoute
 }
 
 const TanstackTableRouteChildren: TanstackTableRouteChildren = {
   TanstackTableBasicTableRoute: TanstackTableBasicTableRoute,
   TanstackTableIndexRoute: TanstackTableIndexRoute,
+  TanstackTableBasicTableCodeRoute: TanstackTableBasicTableCodeRoute,
+  TanstackTableBasicTableExplanationRoute:
+    TanstackTableBasicTableExplanationRoute,
+  TanstackTableBasicTableIndexRoute: TanstackTableBasicTableIndexRoute,
+  TanstackTableColumnHidingIndexRoute: TanstackTableColumnHidingIndexRoute,
+  TanstackTableColumnOrderingIndexRoute: TanstackTableColumnOrderingIndexRoute,
+  TanstackTableFilteringTableIndexRoute: TanstackTableFilteringTableIndexRoute,
+  TanstackTablePaginationTableIndexRoute:
+    TanstackTablePaginationTableIndexRoute,
+  TanstackTableRowSelectionIndexRoute: TanstackTableRowSelectionIndexRoute,
+  TanstackTableSortingTableIndexRoute: TanstackTableSortingTableIndexRoute,
 }
 
 const TanstackTableRouteWithChildren = TanstackTableRoute._addFileChildren(
@@ -98,12 +253,30 @@ export interface FileRoutesByFullPath {
   '/tanstack-table': typeof TanstackTableRouteWithChildren
   '/tanstack-table/BasicTable': typeof TanstackTableBasicTableRoute
   '/tanstack-table/': typeof TanstackTableIndexRoute
+  '/tanstack-table/basic-table/code': typeof TanstackTableBasicTableCodeRoute
+  '/tanstack-table/basic-table/explanation': typeof TanstackTableBasicTableExplanationRoute
+  '/tanstack-table/basic-table': typeof TanstackTableBasicTableIndexRoute
+  '/tanstack-table/column-hiding': typeof TanstackTableColumnHidingIndexRoute
+  '/tanstack-table/column-ordering': typeof TanstackTableColumnOrderingIndexRoute
+  '/tanstack-table/filtering-table': typeof TanstackTableFilteringTableIndexRoute
+  '/tanstack-table/pagination-table': typeof TanstackTablePaginationTableIndexRoute
+  '/tanstack-table/row-selection': typeof TanstackTableRowSelectionIndexRoute
+  '/tanstack-table/sorting-table': typeof TanstackTableSortingTableIndexRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/tanstack-table/BasicTable': typeof TanstackTableBasicTableRoute
   '/tanstack-table': typeof TanstackTableIndexRoute
+  '/tanstack-table/basic-table/code': typeof TanstackTableBasicTableCodeRoute
+  '/tanstack-table/basic-table/explanation': typeof TanstackTableBasicTableExplanationRoute
+  '/tanstack-table/basic-table': typeof TanstackTableBasicTableIndexRoute
+  '/tanstack-table/column-hiding': typeof TanstackTableColumnHidingIndexRoute
+  '/tanstack-table/column-ordering': typeof TanstackTableColumnOrderingIndexRoute
+  '/tanstack-table/filtering-table': typeof TanstackTableFilteringTableIndexRoute
+  '/tanstack-table/pagination-table': typeof TanstackTablePaginationTableIndexRoute
+  '/tanstack-table/row-selection': typeof TanstackTableRowSelectionIndexRoute
+  '/tanstack-table/sorting-table': typeof TanstackTableSortingTableIndexRoute
 }
 
 export interface FileRoutesById {
@@ -112,6 +285,15 @@ export interface FileRoutesById {
   '/tanstack-table': typeof TanstackTableRouteWithChildren
   '/tanstack-table/BasicTable': typeof TanstackTableBasicTableRoute
   '/tanstack-table/': typeof TanstackTableIndexRoute
+  '/tanstack-table/basic-table/code': typeof TanstackTableBasicTableCodeRoute
+  '/tanstack-table/basic-table/explanation': typeof TanstackTableBasicTableExplanationRoute
+  '/tanstack-table/basic-table/': typeof TanstackTableBasicTableIndexRoute
+  '/tanstack-table/column-hiding/': typeof TanstackTableColumnHidingIndexRoute
+  '/tanstack-table/column-ordering/': typeof TanstackTableColumnOrderingIndexRoute
+  '/tanstack-table/filtering-table/': typeof TanstackTableFilteringTableIndexRoute
+  '/tanstack-table/pagination-table/': typeof TanstackTablePaginationTableIndexRoute
+  '/tanstack-table/row-selection/': typeof TanstackTableRowSelectionIndexRoute
+  '/tanstack-table/sorting-table/': typeof TanstackTableSortingTableIndexRoute
 }
 
 export interface FileRouteTypes {
@@ -121,14 +303,44 @@ export interface FileRouteTypes {
     | '/tanstack-table'
     | '/tanstack-table/BasicTable'
     | '/tanstack-table/'
+    | '/tanstack-table/basic-table/code'
+    | '/tanstack-table/basic-table/explanation'
+    | '/tanstack-table/basic-table'
+    | '/tanstack-table/column-hiding'
+    | '/tanstack-table/column-ordering'
+    | '/tanstack-table/filtering-table'
+    | '/tanstack-table/pagination-table'
+    | '/tanstack-table/row-selection'
+    | '/tanstack-table/sorting-table'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/tanstack-table/BasicTable' | '/tanstack-table'
+  to:
+    | '/'
+    | '/tanstack-table/BasicTable'
+    | '/tanstack-table'
+    | '/tanstack-table/basic-table/code'
+    | '/tanstack-table/basic-table/explanation'
+    | '/tanstack-table/basic-table'
+    | '/tanstack-table/column-hiding'
+    | '/tanstack-table/column-ordering'
+    | '/tanstack-table/filtering-table'
+    | '/tanstack-table/pagination-table'
+    | '/tanstack-table/row-selection'
+    | '/tanstack-table/sorting-table'
   id:
     | '__root__'
     | '/'
     | '/tanstack-table'
     | '/tanstack-table/BasicTable'
     | '/tanstack-table/'
+    | '/tanstack-table/basic-table/code'
+    | '/tanstack-table/basic-table/explanation'
+    | '/tanstack-table/basic-table/'
+    | '/tanstack-table/column-hiding/'
+    | '/tanstack-table/column-ordering/'
+    | '/tanstack-table/filtering-table/'
+    | '/tanstack-table/pagination-table/'
+    | '/tanstack-table/row-selection/'
+    | '/tanstack-table/sorting-table/'
   fileRoutesById: FileRoutesById
 }
 
@@ -163,7 +375,16 @@ export const routeTree = rootRoute
       "filePath": "tanstack-table.tsx",
       "children": [
         "/tanstack-table/BasicTable",
-        "/tanstack-table/"
+        "/tanstack-table/",
+        "/tanstack-table/basic-table/code",
+        "/tanstack-table/basic-table/explanation",
+        "/tanstack-table/basic-table/",
+        "/tanstack-table/column-hiding/",
+        "/tanstack-table/column-ordering/",
+        "/tanstack-table/filtering-table/",
+        "/tanstack-table/pagination-table/",
+        "/tanstack-table/row-selection/",
+        "/tanstack-table/sorting-table/"
       ]
     },
     "/tanstack-table/BasicTable": {
@@ -172,6 +393,42 @@ export const routeTree = rootRoute
     },
     "/tanstack-table/": {
       "filePath": "tanstack-table/index.tsx",
+      "parent": "/tanstack-table"
+    },
+    "/tanstack-table/basic-table/code": {
+      "filePath": "tanstack-table/basic-table/code.tsx",
+      "parent": "/tanstack-table"
+    },
+    "/tanstack-table/basic-table/explanation": {
+      "filePath": "tanstack-table/basic-table/explanation.tsx",
+      "parent": "/tanstack-table"
+    },
+    "/tanstack-table/basic-table/": {
+      "filePath": "tanstack-table/basic-table/index.tsx",
+      "parent": "/tanstack-table"
+    },
+    "/tanstack-table/column-hiding/": {
+      "filePath": "tanstack-table/column-hiding/index.tsx",
+      "parent": "/tanstack-table"
+    },
+    "/tanstack-table/column-ordering/": {
+      "filePath": "tanstack-table/column-ordering/index.tsx",
+      "parent": "/tanstack-table"
+    },
+    "/tanstack-table/filtering-table/": {
+      "filePath": "tanstack-table/filtering-table/index.tsx",
+      "parent": "/tanstack-table"
+    },
+    "/tanstack-table/pagination-table/": {
+      "filePath": "tanstack-table/pagination-table/index.tsx",
+      "parent": "/tanstack-table"
+    },
+    "/tanstack-table/row-selection/": {
+      "filePath": "tanstack-table/row-selection/index.tsx",
+      "parent": "/tanstack-table"
+    },
+    "/tanstack-table/sorting-table/": {
+      "filePath": "tanstack-table/sorting-table/index.tsx",
       "parent": "/tanstack-table"
     }
   }

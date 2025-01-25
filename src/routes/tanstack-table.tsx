@@ -9,7 +9,9 @@ function RouteComponent() {
   return (
     <div>
       <TanStackTableNavbar />
-      <Outlet />
+      <div className="my-2">
+        <Outlet />
+      </div>
     </div>
   );
 }

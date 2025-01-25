@@ -12,12 +12,17 @@
   },
   "dependencies": {
     "@tanstack/react-router": "^1.97.8",
+    "@tanstack/react-table": "^8.20.6",
     "@tanstack/router-devtools": "^1.97.8",
+    "@uidotdev/usehooks": "^2.4.1",
+    "date-fns": "^4.1.0",
+    "prism-react-renderer": "^2.4.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@faker-js/faker": "^9.4.0",
     "@tanstack/router-plugin": "^1.97.8",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",

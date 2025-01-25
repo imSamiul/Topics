@@ -1,5 +1,4 @@
 import { Link, LinkOptions } from "@tanstack/react-router";
-import { useState } from "react";
 
 type NavItem = {
   title: string;
@@ -13,7 +12,6 @@ const navItem: NavItem[] = [
 ];
 
 function Navbar() {
-  const [title, setTitle] = useState("Topics");
   return (
     <div className="navbar bg-base-100">
       <div className="navbar-start">
@@ -39,23 +37,18 @@ function Navbar() {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
           >
             {navItem.map((item, index) => (
-              <Link to={item.link} key={index}>
-                {({ isActive }) => {
-                  if (isActive) {
-                    setTitle(item.title);
-                  }
-                  return (
-                    <li>
-                      <p className=" ">{item.title}</p>
-                    </li>
-                  );
-                }}
+              <Link
+                to={item.link}
+                key={index}
+                activeProps={{ className: "bg-base-300 rounded-md" }}
+              >
+                <li>{item.title}</li>
               </Link>
             ))}
           </ul>
         </div>
         <Link to="/" className="btn btn-ghost text-xl">
-          {title}
+          Topics
         </Link>
       </div>
       <div className="navbar-end hidden lg:flex">
@@ -66,12 +59,7 @@ function Navbar() {
               key={index}
               activeProps={{ className: "bg-base-300 rounded-md" }}
             >
-              {({ isActive }) => {
-                if (isActive) {
-                  setTitle(item.title);
-                }
-                return <li className="p-2">{item.title}</li>;
-              }}
+              <li className="p-2">{item.title}</li>
             </Link>
           ))}
         </ul>

@@ -7,7 +7,31 @@ type NavItem = {
 const navItem: NavItem[] = [
   {
     title: "Basic Table",
-    link: "/tanstack-table/BasicTable",
+    link: "/tanstack-table/basic-table",
+  },
+  {
+    title: "Sorting Table",
+    link: "/tanstack-table/sorting-table",
+  },
+  {
+    title: "Filtering Table",
+    link: "/tanstack-table/filtering-table",
+  },
+  {
+    title: "Pagination Table",
+    link: "/tanstack-table/pagination-table",
+  },
+  {
+    title: "Row Selection",
+    link: "/tanstack-table/row-selection",
+  },
+  {
+    title: "Column Ordering",
+    link: "/tanstack-table/column-ordering",
+  },
+  {
+    title: "Column Hiding",
+    link: "/tanstack-table/column-hiding",
   },
 ];
 
@@ -45,7 +69,7 @@ function TanStackTableNavbar() {
             ))}
           </ul>
         </div>
-        <Link to="/" className="btn btn-ghost text-xl">
+        <Link to="/tanstack-table" className="btn btn-ghost text-xl">
           TanStack Table
         </Link>
       </div>
