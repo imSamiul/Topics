@@ -70,21 +70,31 @@ function TanStackTableNavbar() {
           </ul>
         </div>
         <Link to="/tanstack-table" className="btn btn-ghost text-xl">
-          TanStack Table
+          TanStack Table: "^8.20.6"
         </Link>
       </div>
       <div className="navbar-end hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">
-          {navItem.map((item, index) => (
-            <Link
-              to={item.link}
-              key={index}
-              activeProps={{ className: "bg-base-300 rounded-md" }}
-            >
-              <li className="p-2">{item.title}</li>
-            </Link>
-          ))}
-        </ul>
+        <div className="dropdown dropdown-bottom dropdown-end">
+          <div tabIndex={0} role="button" className="btn m-1">
+            Table Options
+          </div>
+          <ul
+            tabIndex={0}
+            className="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
+          >
+            {navItem.map((item, index) => (
+              <li>
+                <Link
+                  to={item.link}
+                  key={index}
+                  activeProps={{ className: "bg-base-300 rounded-md" }}
+                >
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );

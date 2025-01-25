@@ -130,46 +130,85 @@ export const COLUMNS = [
 // ];
 
 export const GROUPED_COLUMNS = [
-  {
+  columnHelper.accessor("id", {
     header: "Id",
-    accessorKey: "id",
     footer: "Id",
-  },
-  {
+  }),
+  columnHelper.group({
     header: "Name",
     footer: "Name",
     columns: [
-      {
+      columnHelper.accessor("first_name", {
         header: "First Name",
-        accessorKey: "first_name",
         footer: "First Name",
-      },
-      {
+      }),
+      columnHelper.accessor("last_name", {
         header: "Last Name",
-        accessorKey: "last_name",
         footer: "Last Name",
-      },
+      }),
     ],
-  },
-  {
+  }),
+  columnHelper.group({
     header: "Info",
     footer: "Info",
     columns: [
-      {
+      columnHelper.accessor("data_of_birth", {
         header: "Date of Birth",
-        accessorKey: "data_of_birth",
         footer: "Date of Birth",
-      },
-      {
+      }),
+      columnHelper.accessor("country", {
         header: "Country",
-        accessorKey: "country",
         footer: "Country",
-      },
-      {
+      }),
+      columnHelper.accessor("phone", {
         header: "Phone",
-        accessorKey: "phone",
         footer: "Phone",
-      },
+      }),
     ],
-  },
+  }),
 ];
+
+// export const GROUPED_COLUMNS = [
+//   {
+//     header: "Id",
+//     accessorKey: "id",
+//     footer: "Id",
+//   },
+//   {
+//     header: "Name",
+//     footer: "Name",
+//     columns: [
+//       {
+//         header: "First Name",
+//         accessorKey: "first_name",
+//         footer: "First Name",
+//       },
+//       {
+//         header: "Last Name",
+//         accessorKey: "last_name",
+//         footer: "Last Name",
+//       },
+//     ],
+//   },
+//   {
+//     header: "Info",
+//     footer: "Info",
+//     columns: [
+//       {
+//         header: "Date of Birth",
+//         accessorKey: "data_of_birth",
+//         footer: "Date of Birth",
+//       },
+//       {
+//         header: "Country",
+//         accessorKey: "country",
+//         footer: "Country",
+//       },
+//       {
+//         header: "Phone",
+//         accessorKey: "phone",
+//         footer: "Phone",
+//       },
+//     ],
+//   },
+// ];
