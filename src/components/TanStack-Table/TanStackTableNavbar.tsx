@@ -6,6 +6,10 @@ type NavItem = {
 };
 const navItem: NavItem[] = [
   {
+    title: "Column Definition",
+    link: "/tanstack-table/column-def",
+  },
+  {
     title: "Basic Table",
     link: "/tanstack-table/basic-table",
   },

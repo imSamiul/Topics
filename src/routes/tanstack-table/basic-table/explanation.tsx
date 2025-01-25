@@ -1,11 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
-import CodeViewer from '../../../components/ui/CodeViewer'
+import { createFileRoute } from '@tanstack/react-router';
+import CodeViewer from '../../../components/ui/CodeViewer';
 
 export const Route = createFileRoute('/tanstack-table/basic-table/explanation')(
   {
     component: RouteComponent,
   },
-)
+);
 
 const tableHeaderCode = `<thead>
   {getHeaderGroups().map((headerGroup) => (
@@ -19,7 +19,7 @@ const tableHeaderCode = `<thead>
       ))}
     </tr>
   ))}
-</thead>`
+</thead>`;
 
 const tableBodyCode = `<tbody>
   {getRowModel().rows.map((row) => (
@@ -31,7 +31,7 @@ const tableBodyCode = `<tbody>
       ))}
     </tr>
   ))}
-</tbody>`
+</tbody>`;
 
 function RouteComponent() {
   return (
@@ -278,5 +278,5 @@ function RouteComponent() {
         </ul>
       </p>
     </div>
-  )
+  );
 }
