@@ -1,13 +1,17 @@
-import { Link, LinkOptions } from "@tanstack/react-router";
+import { Link, LinkOptions } from '@tanstack/react-router';
 
 type NavItem = {
   title: string;
-  link: LinkOptions["to"];
+  link: LinkOptions['to'];
 };
 const navItem: NavItem[] = [
   {
-    title: "TanStack Table",
-    link: "/tanstack-table",
+    title: 'TanStack Table',
+    link: '/tanstack-table',
+  },
+  {
+    title: 'Socket.IO',
+    link: '/socket-io',
   },
 ];
 
@@ -40,7 +44,7 @@ function Navbar() {
               <Link
                 to={item.link}
                 key={index}
-                activeProps={{ className: "bg-base-300 rounded-md" }}
+                activeProps={{ className: 'bg-base-300 rounded-md' }}
               >
                 <li>{item.title}</li>
               </Link>
@@ -57,7 +61,7 @@ function Navbar() {
             <Link
               to={item.link}
               key={index}
-              activeProps={{ className: "bg-base-300 rounded-md" }}
+              activeProps={{ className: 'bg-base-300 rounded-md' }}
             >
               <li className="p-2">{item.title}</li>
             </Link>

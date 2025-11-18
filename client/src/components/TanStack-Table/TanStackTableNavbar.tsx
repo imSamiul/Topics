@@ -1,41 +1,41 @@
-import { Link, LinkOptions } from "@tanstack/react-router";
+import { Link, LinkOptions } from '@tanstack/react-router';
 
 type NavItem = {
   title: string;
-  link: LinkOptions["to"];
+  link: LinkOptions['to'];
 };
 const navItem: NavItem[] = [
   {
-    title: "Column Definition",
-    link: "/tanstack-table/column-def",
+    title: 'Column Definition',
+    link: '/tanstack-table/column-def',
   },
   {
-    title: "Basic Table",
-    link: "/tanstack-table/basic-table",
+    title: 'Basic Table',
+    link: '/tanstack-table/basic-table',
   },
   {
-    title: "Sorting Table",
-    link: "/tanstack-table/sorting-table",
+    title: 'Sorting Table',
+    link: '/tanstack-table/sorting-table',
   },
   {
-    title: "Filtering Table",
-    link: "/tanstack-table/filtering-table",
+    title: 'Filtering Table',
+    link: '/tanstack-table/filtering-table',
   },
   {
-    title: "Pagination Table",
-    link: "/tanstack-table/pagination-table",
+    title: 'Pagination Table',
+    link: '/tanstack-table/pagination-table',
   },
   {
-    title: "Row Selection",
-    link: "/tanstack-table/row-selection",
+    title: 'Row Selection',
+    link: '/tanstack-table/row-selection',
   },
   {
-    title: "Column Ordering",
-    link: "/tanstack-table/column-ordering",
+    title: 'Column Ordering',
+    link: '/tanstack-table/column-ordering',
   },
   {
-    title: "Column Hiding",
-    link: "/tanstack-table/column-hiding",
+    title: 'Column Hiding',
+    link: '/tanstack-table/column-hiding',
   },
 ];
 
@@ -87,11 +87,10 @@ function TanStackTableNavbar() {
             className="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
           >
             {navItem.map((item, index) => (
-              <li>
+              <li key={index}>
                 <Link
                   to={item.link}
-                  key={index}
-                  activeProps={{ className: "bg-base-300 rounded-md" }}
+                  activeProps={{ className: 'bg-base-300 rounded-md' }}
                 >
                   {item.title}
                 </Link>

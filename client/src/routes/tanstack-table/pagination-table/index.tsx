@@ -1,15 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router';
 import {
   flexRender,
   getCoreRowModel,
   getPaginationRowModel,
   useReactTable,
-} from "@tanstack/react-table";
-import { useMemo, useState } from "react";
-import { COLUMNS } from "../../../components/TanStack-Table/columns";
-import MOCK_DATA from "../../../components/TanStack-Table/MOCK_DATA.json";
+} from '@tanstack/react-table';
+import { useMemo, useState } from 'react';
+import { COLUMNS } from '../../../components/TanStack-Table/columns';
+import MOCK_DATA from '../../../components/TanStack-Table/MOCK_DATA.json';
 
-export const Route = createFileRoute("/tanstack-table/pagination-table/")({
+export const Route = createFileRoute('/tanstack-table/pagination-table/')({
   component: RouteComponent,
 });
 
@@ -62,7 +62,7 @@ function RouteComponent() {
                     ? null
                     : flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                 </th>
               ))}
@@ -89,7 +89,7 @@ function RouteComponent() {
                     ? null
                     : flexRender(
                         header.column.columnDef.footer,
-                        header.getContext()
+                        header.getContext(),
                       )}
                 </th>
               ))}
@@ -103,14 +103,14 @@ function RouteComponent() {
           onClick={() => firstPage()}
           disabled={!getCanPreviousPage()}
         >
-          {"<<"}
+          {'<<'}
         </button>
         <button
           className="btn btn-sm btn-outline "
           onClick={() => previousPage()}
           disabled={!getCanPreviousPage()}
         >
-          {"<"}
+          {'<'}
         </button>
 
         {Array.from({ length: getPageCount() }).map((_, index) => (
@@ -129,14 +129,14 @@ function RouteComponent() {
           onClick={() => nextPage()}
           disabled={!getCanNextPage()}
         >
-          {">"}
+          {'>'}
         </button>
         <button
           className="btn btn-sm btn-outline "
           onClick={() => lastPage()}
           disabled={!getCanNextPage()}
         >
-          {">>"}
+          {'>>'}
         </button>
       </div>
       <div className="flex justify-center gap-2">
@@ -146,6 +146,8 @@ function RouteComponent() {
           onChange={(e) => {
             setPageSize(Number(e.target.value));
           }}
+          aria-label="Rows per page"
+          title="Select rows per page"
         >
           {[10, 20, 30, 40, 50].map((pageSize) => (
             <option key={pageSize} value={pageSize}>
@@ -154,8 +156,9 @@ function RouteComponent() {
           ))}
         </select>
         <span className="flex items-center gap-1">
-          | Go to page:
+          <label htmlFor="gotoPage">| Go to page:</label>
           <input
+            id="gotoPage"
             type="number"
             min="1"
             max={getPageCount()}
@@ -165,6 +168,8 @@ function RouteComponent() {
               setPageIndex(page);
             }}
             className="input input-bordered input-sm w-16"
+            placeholder="Page #"
+            title="Go to page number"
           />
         </span>
       </div>

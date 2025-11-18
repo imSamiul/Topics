@@ -12,10 +12,13 @@
 
 import { Route as rootRoute } from './routes/__root'
 import { Route as TanstackTableImport } from './routes/tanstack-table'
+import { Route as SocketIoImport } from './routes/socket-io'
 import { Route as IndexImport } from './routes/index'
 import { Route as TanstackTableIndexImport } from './routes/tanstack-table/index'
 import { Route as TanstackTableColumnDefImport } from './routes/tanstack-table/column-def'
 import { Route as TanstackTableBasicTableImport } from './routes/tanstack-table/basic-table'
+import { Route as SocketIoCrudOperationImport } from './routes/socket-io/crud-operation'
+import { Route as SocketIoBasicImport } from './routes/socket-io/basic'
 import { Route as TanstackTableSortingTableIndexImport } from './routes/tanstack-table/sorting-table/index'
 import { Route as TanstackTableRowSelectionIndexImport } from './routes/tanstack-table/row-selection/index'
 import { Route as TanstackTablePaginationTableIndexImport } from './routes/tanstack-table/pagination-table/index'
@@ -24,6 +27,7 @@ import { Route as TanstackTableColumnOrderingIndexImport } from './routes/tansta
 import { Route as TanstackTableColumnHidingIndexImport } from './routes/tanstack-table/column-hiding/index'
 import { Route as TanstackTableColumnDefIndexImport } from './routes/tanstack-table/column-def/index'
 import { Route as TanstackTableBasicTableIndexImport } from './routes/tanstack-table/basic-table/index'
+import { Route as SocketIoChatAppIndexImport } from './routes/socket-io/chat-app/index'
 import { Route as TanstackTableColumnDefExplanationImport } from './routes/tanstack-table/column-def/explanation'
 import { Route as TanstackTableBasicTableExplanationImport } from './routes/tanstack-table/basic-table/explanation'
 import { Route as TanstackTableBasicTableCodeImport } from './routes/tanstack-table/basic-table/code'
@@ -33,6 +37,12 @@ import { Route as TanstackTableBasicTableCodeImport } from './routes/tanstack-ta
 const TanstackTableRoute = TanstackTableImport.update({
   id: '/tanstack-table',
   path: '/tanstack-table',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const SocketIoRoute = SocketIoImport.update({
+  id: '/socket-io',
+  path: '/socket-io',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -58,6 +68,18 @@ const TanstackTableBasicTableRoute = TanstackTableBasicTableImport.update({
   id: '/basic-table',
   path: '/basic-table',
   getParentRoute: () => TanstackTableRoute,
+} as any)
+
+const SocketIoCrudOperationRoute = SocketIoCrudOperationImport.update({
+  id: '/crud-operation',
+  path: '/crud-operation',
+  getParentRoute: () => SocketIoRoute,
+} as any)
+
+const SocketIoBasicRoute = SocketIoBasicImport.update({
+  id: '/basic',
+  path: '/basic',
+  getParentRoute: () => SocketIoRoute,
 } as any)
 
 const TanstackTableSortingTableIndexRoute =
@@ -116,6 +138,12 @@ const TanstackTableBasicTableIndexRoute =
     getParentRoute: () => TanstackTableBasicTableRoute,
   } as any)
 
+const SocketIoChatAppIndexRoute = SocketIoChatAppIndexImport.update({
+  id: '/chat-app/',
+  path: '/chat-app/',
+  getParentRoute: () => SocketIoRoute,
+} as any)
+
 const TanstackTableColumnDefExplanationRoute =
   TanstackTableColumnDefExplanationImport.update({
     id: '/explanation',
@@ -148,12 +176,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexImport
       parentRoute: typeof rootRoute
     }
+    '/socket-io': {
+      id: '/socket-io'
+      path: '/socket-io'
+      fullPath: '/socket-io'
+      preLoaderRoute: typeof SocketIoImport
+      parentRoute: typeof rootRoute
+    }
     '/tanstack-table': {
       id: '/tanstack-table'
       path: '/tanstack-table'
       fullPath: '/tanstack-table'
       preLoaderRoute: typeof TanstackTableImport
       parentRoute: typeof rootRoute
+    }
+    '/socket-io/basic': {
+      id: '/socket-io/basic'
+      path: '/basic'
+      fullPath: '/socket-io/basic'
+      preLoaderRoute: typeof SocketIoBasicImport
+      parentRoute: typeof SocketIoImport
+    }
+    '/socket-io/crud-operation': {
+      id: '/socket-io/crud-operation'
+      path: '/crud-operation'
+      fullPath: '/socket-io/crud-operation'
+      preLoaderRoute: typeof SocketIoCrudOperationImport
+      parentRoute: typeof SocketIoImport
     }
     '/tanstack-table/basic-table': {
       id: '/tanstack-table/basic-table'
@@ -196,6 +245,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/tanstack-table/column-def/explanation'
       preLoaderRoute: typeof TanstackTableColumnDefExplanationImport
       parentRoute: typeof TanstackTableColumnDefImport
+    }
+    '/socket-io/chat-app/': {
+      id: '/socket-io/chat-app/'
+      path: '/chat-app'
+      fullPath: '/socket-io/chat-app'
+      preLoaderRoute: typeof SocketIoChatAppIndexImport
+      parentRoute: typeof SocketIoImport
     }
     '/tanstack-table/basic-table/': {
       id: '/tanstack-table/basic-table/'
@@ -257,6 +313,22 @@ declare module '@tanstack/react-router' {
 }
 
 // Create and export the route tree
+
+interface SocketIoRouteChildren {
+  SocketIoBasicRoute: typeof SocketIoBasicRoute
+  SocketIoCrudOperationRoute: typeof SocketIoCrudOperationRoute
+  SocketIoChatAppIndexRoute: typeof SocketIoChatAppIndexRoute
+}
+
+const SocketIoRouteChildren: SocketIoRouteChildren = {
+  SocketIoBasicRoute: SocketIoBasicRoute,
+  SocketIoCrudOperationRoute: SocketIoCrudOperationRoute,
+  SocketIoChatAppIndexRoute: SocketIoChatAppIndexRoute,
+}
+
+const SocketIoRouteWithChildren = SocketIoRoute._addFileChildren(
+  SocketIoRouteChildren,
+)
 
 interface TanstackTableBasicTableRouteChildren {
   TanstackTableBasicTableCodeRoute: typeof TanstackTableBasicTableCodeRoute
@@ -325,13 +397,17 @@ const TanstackTableRouteWithChildren = TanstackTableRoute._addFileChildren(
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/socket-io': typeof SocketIoRouteWithChildren
   '/tanstack-table': typeof TanstackTableRouteWithChildren
+  '/socket-io/basic': typeof SocketIoBasicRoute
+  '/socket-io/crud-operation': typeof SocketIoCrudOperationRoute
   '/tanstack-table/basic-table': typeof TanstackTableBasicTableRouteWithChildren
   '/tanstack-table/column-def': typeof TanstackTableColumnDefRouteWithChildren
   '/tanstack-table/': typeof TanstackTableIndexRoute
   '/tanstack-table/basic-table/code': typeof TanstackTableBasicTableCodeRoute
   '/tanstack-table/basic-table/explanation': typeof TanstackTableBasicTableExplanationRoute
   '/tanstack-table/column-def/explanation': typeof TanstackTableColumnDefExplanationRoute
+  '/socket-io/chat-app': typeof SocketIoChatAppIndexRoute
   '/tanstack-table/basic-table/': typeof TanstackTableBasicTableIndexRoute
   '/tanstack-table/column-def/': typeof TanstackTableColumnDefIndexRoute
   '/tanstack-table/column-hiding': typeof TanstackTableColumnHidingIndexRoute
@@ -344,10 +420,14 @@ export interface FileRoutesByFullPath {
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/socket-io': typeof SocketIoRouteWithChildren
+  '/socket-io/basic': typeof SocketIoBasicRoute
+  '/socket-io/crud-operation': typeof SocketIoCrudOperationRoute
   '/tanstack-table': typeof TanstackTableIndexRoute
   '/tanstack-table/basic-table/code': typeof TanstackTableBasicTableCodeRoute
   '/tanstack-table/basic-table/explanation': typeof TanstackTableBasicTableExplanationRoute
   '/tanstack-table/column-def/explanation': typeof TanstackTableColumnDefExplanationRoute
+  '/socket-io/chat-app': typeof SocketIoChatAppIndexRoute
   '/tanstack-table/basic-table': typeof TanstackTableBasicTableIndexRoute
   '/tanstack-table/column-def': typeof TanstackTableColumnDefIndexRoute
   '/tanstack-table/column-hiding': typeof TanstackTableColumnHidingIndexRoute
@@ -361,13 +441,17 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
+  '/socket-io': typeof SocketIoRouteWithChildren
   '/tanstack-table': typeof TanstackTableRouteWithChildren
+  '/socket-io/basic': typeof SocketIoBasicRoute
+  '/socket-io/crud-operation': typeof SocketIoCrudOperationRoute
   '/tanstack-table/basic-table': typeof TanstackTableBasicTableRouteWithChildren
   '/tanstack-table/column-def': typeof TanstackTableColumnDefRouteWithChildren
   '/tanstack-table/': typeof TanstackTableIndexRoute
   '/tanstack-table/basic-table/code': typeof TanstackTableBasicTableCodeRoute
   '/tanstack-table/basic-table/explanation': typeof TanstackTableBasicTableExplanationRoute
   '/tanstack-table/column-def/explanation': typeof TanstackTableColumnDefExplanationRoute
+  '/socket-io/chat-app/': typeof SocketIoChatAppIndexRoute
   '/tanstack-table/basic-table/': typeof TanstackTableBasicTableIndexRoute
   '/tanstack-table/column-def/': typeof TanstackTableColumnDefIndexRoute
   '/tanstack-table/column-hiding/': typeof TanstackTableColumnHidingIndexRoute
@@ -382,13 +466,17 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/socket-io'
     | '/tanstack-table'
+    | '/socket-io/basic'
+    | '/socket-io/crud-operation'
     | '/tanstack-table/basic-table'
     | '/tanstack-table/column-def'
     | '/tanstack-table/'
     | '/tanstack-table/basic-table/code'
     | '/tanstack-table/basic-table/explanation'
     | '/tanstack-table/column-def/explanation'
+    | '/socket-io/chat-app'
     | '/tanstack-table/basic-table/'
     | '/tanstack-table/column-def/'
     | '/tanstack-table/column-hiding'
@@ -400,10 +488,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/socket-io'
+    | '/socket-io/basic'
+    | '/socket-io/crud-operation'
     | '/tanstack-table'
     | '/tanstack-table/basic-table/code'
     | '/tanstack-table/basic-table/explanation'
     | '/tanstack-table/column-def/explanation'
+    | '/socket-io/chat-app'
     | '/tanstack-table/basic-table'
     | '/tanstack-table/column-def'
     | '/tanstack-table/column-hiding'
@@ -415,13 +507,17 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/socket-io'
     | '/tanstack-table'
+    | '/socket-io/basic'
+    | '/socket-io/crud-operation'
     | '/tanstack-table/basic-table'
     | '/tanstack-table/column-def'
     | '/tanstack-table/'
     | '/tanstack-table/basic-table/code'
     | '/tanstack-table/basic-table/explanation'
     | '/tanstack-table/column-def/explanation'
+    | '/socket-io/chat-app/'
     | '/tanstack-table/basic-table/'
     | '/tanstack-table/column-def/'
     | '/tanstack-table/column-hiding/'
@@ -435,11 +531,13 @@ export interface FileRouteTypes {
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SocketIoRoute: typeof SocketIoRouteWithChildren
   TanstackTableRoute: typeof TanstackTableRouteWithChildren
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SocketIoRoute: SocketIoRouteWithChildren,
   TanstackTableRoute: TanstackTableRouteWithChildren,
 }
 
@@ -454,11 +552,20 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
+        "/socket-io",
         "/tanstack-table"
       ]
     },
     "/": {
       "filePath": "index.tsx"
+    },
+    "/socket-io": {
+      "filePath": "socket-io.tsx",
+      "children": [
+        "/socket-io/basic",
+        "/socket-io/crud-operation",
+        "/socket-io/chat-app/"
+      ]
     },
     "/tanstack-table": {
       "filePath": "tanstack-table.tsx",
@@ -473,6 +580,14 @@ export const routeTree = rootRoute
         "/tanstack-table/row-selection/",
         "/tanstack-table/sorting-table/"
       ]
+    },
+    "/socket-io/basic": {
+      "filePath": "socket-io/basic.tsx",
+      "parent": "/socket-io"
+    },
+    "/socket-io/crud-operation": {
+      "filePath": "socket-io/crud-operation.tsx",
+      "parent": "/socket-io"
     },
     "/tanstack-table/basic-table": {
       "filePath": "tanstack-table/basic-table.tsx",
@@ -506,6 +621,10 @@ export const routeTree = rootRoute
     "/tanstack-table/column-def/explanation": {
       "filePath": "tanstack-table/column-def/explanation.tsx",
       "parent": "/tanstack-table/column-def"
+    },
+    "/socket-io/chat-app/": {
+      "filePath": "socket-io/chat-app/index.tsx",
+      "parent": "/socket-io"
     },
     "/tanstack-table/basic-table/": {
       "filePath": "tanstack-table/basic-table/index.tsx",
